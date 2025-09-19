@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code لوسائل التواصل الاجتماعي</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f8fa;
+            color: #333;
+            text-align: center;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #1877f2; /* لون فيسبوك */
+            margin-bottom: 30px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        input[type="url"] {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        button {
+            background-color: #1877f2;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #166fe5;
+        }
+        
+        #qrcode {
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .download-btn {
+            background-color: #25D366; /* لون واتساب */
+        }
+        
+        .download-btn:hover {
+            background-color: #128C7E;
+        }
+        
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+        
+        .social-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .facebook { background-color: #1877f2; }
+        .twitter { background-color: #1da1f2; }
+        .instagram { 
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+        .youtube { background-color: #ff0000; }
+        .linkedin { background-color: #0077b5; }
+        .tiktok { background-color: #000000; }
+        .snapchat { background-color: #fffc00; color: black; }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            input[type="url"] {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>إنشاء QR Code لصفحات السوشيال ميديا</h1>
+        
+        <div class="input-group">
+            <label for="profileUrl">أدخل رابط صفحتك الشخصية أو موقعك:</label>
+            <input type="url" id="profileUrl" placeholder="https://www.example.com" value="">
+        </div>
+        
+        <button onclick="generateQR()">إنشاء QR Code</button>
+        
+        <div id="qrcode"></div>
+        
+        <button id="downloadBtn" class="download-btn" style="display:none;" onclick="downloadQR()">تحميل QR Code</button>
+        
+        <div class="social-links">
+            <p>أضف روابط وسائل التواصل الاجتماعي الخاصة بك:</p>
+            <a href="#" class="social-btn facebook">f</a>
+            <a href="#" class="social-btn twitter">t</a>
+            <a href="#" class="social-btn instagram">i</a>
+            <a href="#" class="social-btn youtube">y</a>
+            <a href="#" class="social-btn linkedin">in</a>
+            <a href="#" class="social-btn tiktok">tt</a>
+            <a href="#" class="social-btn snapchat">sc</a>
+        </div>
+    </div>
+
+    <script>
+        function generateQR() {
+            let profileUrl = document.getElementById('profileUrl').value;
+            
+            if (!profileUrl) {
+                alert('يرجى إدخال رابط أولاً');
+                return;
+            }
+            
+            // مسح أي QR Code موجود مسبقاً
+            document.getElementById('qrcode').innerHTML = '';
+            
+            // إنشاء QR Code جديد
+            QRCode.toCanvas(document.getElementById('qrcode'), profileUrl, {
+                width: 200,
+                margin: 1,
+                color: {
+                    dark: '#000000',
+                    light: '#ffffff'
+                }
+            }, function(error) {
+                if (error) console.error(error);
+                console.log('QR Code generated successfully!');
+            });
+            
+            // إظهار زر التحميل
+            document.getElementById('downloadBtn').style.display = 'inline-block';
+        }
+        
+        function downloadQR() {
+            let canvas = document.querySelector('#qrcode canvas');
+            if (!canvas) {
+                alert('يرجى إنشاء QR Code أولاً');
+                return;
+            }
+            
+            let link = document.createElement('a');
+            link.download = 'my-social-media-qr.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+    </script>
+</body>
+</html>
